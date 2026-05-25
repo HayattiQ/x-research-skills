@@ -25,6 +25,12 @@
 ## Secondary Sources (nice-to-have)
 - (Explain / tutorials / summaries)
 
+## Secondary X Evidence (optional)
+- Query:
+  - Post:
+  - Why it matters:
+  - Source:
+
 ## Contrasts / Counterpoints (at least 1)
 - Claim:
   - Counter:

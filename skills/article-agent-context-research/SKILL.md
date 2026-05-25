@@ -64,7 +64,18 @@ description: 記事執筆の前工程として、周辺情報をWeb等で検索�
 - 反論と返し: 「できないこと/危険」と「対策」
 - 定義: 用語の誤解を潰す一文
 
-5. Draft context pack (Grok delegate)
+5. Optional X evidence pass (Xquik)
+X上の言い回し、反論、実装例、一次情報URLの手がかりが必要なら、Xquik の補助スクリプトを使う。
+
+```bash
+npx tsx scripts/xquik_context_research.ts --topic "..." --limit 10
+```
+
+`XQUIK_API_KEY` が必要。出力された
+`data/context-research/*_x_evidence.md` は Secondary X Evidence として扱い、
+公式Docs、仕様、論文、公式GitHubを Primary Sources に残す。
+
+6. Draft context pack (Grok delegate)
 `npm run grok:context -- --topic \"...\"` でGrok（x_search）に周辺情報リサーチを委任し、Context Packの原稿を得る。
 その後、`references/context_pack_template.md` の形に整形する（引用は短く、URLで追える形）。
 
@@ -78,6 +89,8 @@ description: 記事執筆の前工程として、周辺情報をWeb等で検索�
 
 備考:
 - `npm run grok:context` は `.json/.txt/.md` も併せて保存する（調査ログ用）
+- Xquik 補助スクリプトを使った場合、`*_x_evidence.md` のURLは
+  Sources または Secondary Sources に移し、Primary Sources にはしない
 
 ## Hand-off
 
