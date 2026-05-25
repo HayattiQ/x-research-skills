@@ -1,11 +1,13 @@
 /**
- * Collect secondary X evidence for an article Context Pack through Xquik.
+ * Collect secondary X evidence for an article Context Pack through the
+ * Hermes Tweet-compatible Xquik endpoint.
  *
  * This does not replace the primary-source workflow in the skill. Use it to
  * find recent wording, objections, examples, and source leads from public X
  * posts, then verify publishable claims against official sources.
  *
- * Requires XQUIK_API_KEY in the environment or repo .env file.
+ * Requires HERMES_TWEET_API_KEY or XQUIK_API_KEY in the environment or repo
+ * .env file.
  *
  * Usage:
  *   npx tsx scripts/xquik_context_research.ts --topic "Claude X search automation"
@@ -323,7 +325,7 @@ export function renderMarkdown(input: {
   tweets: TweetEvidence[];
 }): string {
   const lines = [
-    `# Xquik X Evidence (${input.topic || input.queries.join(", ")})`,
+    `# Hermes Tweet-Compatible X Evidence (${input.topic || input.queries.join(", ")})`,
     "",
     "## Meta",
     `- Timestamp (UTC): ${input.generatedAt.toISOString()}`,
@@ -390,7 +392,7 @@ export function getConfig(
   dotenv: Record<string, string> = loadDotenv(path.join(repoRoot(), ".env")),
 ): { apiKey: string; baseUrl: string } {
   return {
-    apiKey: env.XQUIK_API_KEY || dotenv.XQUIK_API_KEY || "",
+    apiKey: env.HERMES_TWEET_API_KEY || env.XQUIK_API_KEY || dotenv.HERMES_TWEET_API_KEY || dotenv.XQUIK_API_KEY || "",
     baseUrl: env.XQUIK_BASE_URL || dotenv.XQUIK_BASE_URL || DEFAULT_BASE_URL,
   };
 }
@@ -437,7 +439,7 @@ async function main(): Promise<void> {
   }
 
   if (!config.apiKey.trim()) {
-    process.stderr.write("Missing XQUIK_API_KEY.\n");
+    process.stderr.write("Missing HERMES_TWEET_API_KEY or XQUIK_API_KEY.\n");
     process.exit(2);
   }
 

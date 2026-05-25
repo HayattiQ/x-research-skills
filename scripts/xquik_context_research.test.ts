@@ -36,8 +36,8 @@ test("buildHeaders supports x-api-key and bearer values", () => {
   });
 });
 
-test("getConfig reads Xquik values from the repo .env fallback", () => {
-  const config = getConfig({}, { XQUIK_API_KEY: "xq_from_dotenv", XQUIK_BASE_URL: "https://example.com" });
+test("getConfig reads Hermes Tweet values from the repo .env fallback", () => {
+  const config = getConfig({}, { HERMES_TWEET_API_KEY: "xq_from_dotenv", XQUIK_BASE_URL: "https://example.com" });
 
   assert.deepEqual(config, {
     apiKey: "xq_from_dotenv",
@@ -45,10 +45,22 @@ test("getConfig reads Xquik values from the repo .env fallback", () => {
   });
 });
 
-test("getConfig prefers exported Xquik environment values", () => {
+test("getConfig prefers exported Hermes Tweet environment values", () => {
+  const config = getConfig(
+    { HERMES_TWEET_API_KEY: "xq_from_shell", XQUIK_API_KEY: "xq_other", XQUIK_BASE_URL: "https://api.example.com" },
+    { XQUIK_API_KEY: "xq_from_dotenv", XQUIK_BASE_URL: "https://example.com" },
+  );
+
+  assert.deepEqual(config, {
+    apiKey: "xq_from_shell",
+    baseUrl: "https://api.example.com",
+  });
+});
+
+test("getConfig keeps Xquik API keys as a compatibility alias", () => {
   const config = getConfig(
     { XQUIK_API_KEY: "xq_from_shell", XQUIK_BASE_URL: "https://api.example.com" },
-    { XQUIK_API_KEY: "xq_from_dotenv", XQUIK_BASE_URL: "https://example.com" },
+    { HERMES_TWEET_API_KEY: "xq_from_dotenv", XQUIK_BASE_URL: "https://example.com" },
   );
 
   assert.deepEqual(config, {
@@ -125,6 +137,7 @@ test("renderMarkdown keeps X posts secondary", () => {
     ],
   });
 
+  assert.match(markdown, /Hermes Tweet-Compatible X Evidence/);
   assert.match(markdown, /Source type: Secondary X evidence/);
   assert.match(markdown, /official docs/);
   assert.match(markdown, /https:\/\/x\.com\/example\/status\/123/);
