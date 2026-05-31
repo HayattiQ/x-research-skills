@@ -39,6 +39,17 @@ XAI_BASE_URL=https://api.x.ai
 XAI_MODEL=grok-4-1-fast-reasoning
 ```
 
+GetXAPI 経由で X の証拠サンプルを補助的に取得する場合は `GETXAPI_API_KEY` を設定する。
+
+```dotenv
+GETXAPI_API_KEY=...
+GETXAPI_BASE_URL=https://api.getxapi.com
+```
+
+```bash
+npx tsx scripts/getxapi_context_research.ts --topic "ClaudeにX検索を足してリサーチを自動化する" --limit 10
+```
+
 ## 使い方 (CLI)
 
 このリポジトリ直下 `x-research-skills/` で実行する想定。
