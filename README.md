@@ -100,3 +100,7 @@ Skill 本体は `x-research-skills/skills/article-agent-context-research/SKILL.m
 
 この README は `x-research-skills/` 単体で完結する運用を優先しているため、ここでは `npx tsx ...` を基本形にしている。
 
+
+## ライセンス
+
+[MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) を適用します。Anthropic, PBC および条文で定める除外対象には利用を許諾しません。再配布や派生物にも第2条の制限が適用されます。
